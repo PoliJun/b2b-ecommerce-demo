@@ -9,7 +9,7 @@ const { machine } = Astro.props;
 ---
 <article class="card">
   <a href={`/machines/${machine.familySlug}/${machine.slug}`}>
-    <img src={machine.photo} alt={machine.photoAlt} />
+    <img src={machine.photo} alt={machine.photoAlt} loading="lazy" />
   </a>
   <div class="card-body">
     <p class="kicker">{machine.family} · {machine.weightClass}</p>

@@ -12,6 +12,8 @@ const {
   description = "Yard Desk is the export catalog that answers overnight and never invents a price.",
   current = "",
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.url.origin).href;
+const fullTitle = `${title} · Yard Desk`;
 
 const links = [
   { href: "/for-exporters", id: "offer", label: "Offer" },
@@ -26,8 +28,17 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Yard Desk</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
   </head>
   <body class="offer-body">
     <header class="offer-header">

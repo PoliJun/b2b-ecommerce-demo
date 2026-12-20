@@ -7,6 +7,7 @@ B2B catalog and quote desk for Shandong Northyard Machinery Co., Ltd. This is no
 ```bash
 npm install
 # paste the key into .env as XAI_API_KEY=...
+# set a CMS password of at least 8 characters as CMS_PASSWORD=...
 npm run dev
 # production: npm run build && npm start
 ```
@@ -24,6 +25,8 @@ Without `XAI_API_KEY`, the assistant still answers from the catalog and refuses 
 - AI assistant bubble
 - WebMCP tools when the browser exposes them
 - Seller offer and UI samples at `/for-exporters`, `/for-exporters/ai-reply`, `/for-exporters/inbox`, and `/for-exporters/ads`
+- CMS at `/cms` for company, home, pages, families, and machines. Content lives in `data/cms/`.
+- SEO files at `/robots.txt` and `/sitemap.xml`. Set `SITE_URL` in `.env` to the public domain before launch.
 
 The marketing strategy for selling this site to trading companies is in `MARKETING.md`.
 
