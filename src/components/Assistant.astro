@@ -1,0 +1,61 @@
+<button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">Ask</button>
+<section class="assistant-panel" id="assistant-panel" aria-label="Northyard assistant">
+  <header>
+    <strong>Yard desk</strong>
+    <div>Specs, configuration, and how to request a quote. No prices.</div>
+  </header>
+  <div class="assistant-log" id="assistant-log">
+    <div class="bubble">Ask which machine fits the job, what is fitted, or what the quote form needs. I will not quote a price.</div>
+  </div>
+  <form class="assistant-form" id="assistant-form">
+    <input id="assistant-input" name="message" autocomplete="off" placeholder="e.g. 3.5 t excavator for a 1 m trench" />
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
+<script>
+  const toggle = document.getElementById("assistant-toggle");
+  const panel = document.getElementById("assistant-panel");
+  const form = document.getElementById("assistant-form") as HTMLFormElement | null;
+  const input = document.getElementById("assistant-input") as HTMLInputElement | null;
+  const log = document.getElementById("assistant-log");
+  const history: { role: "user" | "assistant"; content: string }[] = [];
+
+  toggle?.addEventListener("click", () => {
+    const open = panel?.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) input?.focus();
+  });
+
+  function addBubble(text: string, who: "user" | "assistant") {
+    if (!log) return;
+    const bubble = document.createElement("div");
+    bubble.className = `bubble ${who === "user" ? "user" : ""}`;
+    bubble.textContent = text;
+    log.appendChild(bubble);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input?.value.trim();
+    if (!message) return;
+    addBubble(message, "user");
+    history.push({ role: "user", content: message });
+    if (input) input.value = "";
+    addBubble("Checking the catalog…", "assistant");
+    const pending = log?.lastElementChild;
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      const payload = await response.json();
+      const reply = payload.reply || payload.error || "The desk could not answer just now.";
+      if (pending) pending.textContent = reply;
+      history.push({ role: "assistant", content: reply });
+    } catch {
+      if (pending) pending.textContent = "The desk could not answer just now. Use the quote form or write to Lin Wei.";
+    }
+  });
+</script>
