@@ -1,0 +1,21 @@
+export const company = {
+  legalName: "Shandong Northyard Machinery Co., Ltd.",
+  shortName: "Northyard",
+  role: "Factory and export desk",
+  address: "No. 18 Beihuan Industrial Road, Linyi, Shandong 276000, China",
+  port: "Qingdao",
+  email: "quotes@northyard-machinery.example",
+  phone: "+86 539 555 0186",
+  contactName: "Lin Wei",
+  contactTitle: "Export Manager",
+  replyWindow: "one working day",
+  markets: [
+    "Southeast Asia",
+    "Middle East",
+    "Africa",
+    "Latin America",
+    "Central Asia",
+  ],
+  incoterms: ["FOB Qingdao", "CFR", "CIF"],
+  certificates: ["ISO 9001", "CE declaration of conformity on request"],
+};
