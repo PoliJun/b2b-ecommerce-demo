@@ -1,0 +1,22 @@
+---
+export const prerender = false;
+import Cms from "../../layouts/Cms.astro";
+import { getSite } from "../../lib/content";
+
+const { home } = await getSite();
+const saved = Astro.url.searchParams.get("saved");
+---
+<Cms title="Home">
+  <h1>Home</h1>
+  {saved ? <p class="cms-ok">Home saved.</p> : null}
+  <form class="cms-card" method="post" action="/api/cms/save">
+    <input type="hidden" name="action" value="home" />
+    <label for="kicker">Kicker</label>
+    <input id="kicker" name="kicker" value={home.kicker} required />
+    <label for="headline">Headline</label>
+    <input id="headline" name="headline" value={home.headline} required />
+    <label for="lede">Introduction</label>
+    <textarea id="lede" name="lede" required>{home.lede}</textarea>
+    <button class="cms-btn" type="submit">Save home</button>
+  </form>
+</Cms>

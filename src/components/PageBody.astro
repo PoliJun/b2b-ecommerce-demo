@@ -1,0 +1,31 @@
+---
+interface Props {
+  body: string;
+}
+
+const { body } = Astro.props;
+const blocks = body.replaceAll("\r\n", "\n").split(/\n{2,}/);
+---
+{blocks.map((block) => {
+  const rows = block.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (!rows.length) return null;
+  if (rows[0].startsWith("## ")) {
+    const heading = rows[0].slice(3);
+    const rest = rows.slice(1);
+    const list = rest.length > 0 && rest.every((line) => line.startsWith("- "));
+    return (
+      <>
+        <h2>{heading}</h2>
+        {list ? (
+          <ul>{rest.map((line) => <li>{line.slice(2)}</li>)}</ul>
+        ) : (
+          rest.map((line) => <p>{line}</p>)
+        )}
+      </>
+    );
+  }
+  if (rows.every((line) => line.startsWith("- "))) {
+    return <ul>{rows.map((line) => <li>{line.slice(2)}</li>)}</ul>;
+  }
+  return rows.map((line) => <p>{line}</p>);
+})}

@@ -1,20 +1,33 @@
 ---
+export const prerender = false;
 import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import MachineCard from "../../components/MachineCard.astro";
-import { families, getFamily, machinesInFamily } from "../../data/catalog";
+import { getFamily, machinesInFamily } from "../../data/catalog";
+import { getCatalog } from "../../lib/content";
+import { breadcrumbJsonLd, familyJsonLd, siteOrigin } from "../../lib/seo";
 
-export function getStaticPaths() {
-  return families.map((family) => ({ params: { family: family.slug } }));
-}
-
-const family = getFamily(Astro.params.family ?? "");
+const catalog = await getCatalog();
+const family = getFamily(catalog.families, Astro.params.family ?? "");
 if (!family) {
-  throw new Error("Unknown family");
+  return Astro.redirect("/");
 }
-const models = machinesInFamily(family.slug);
+const models = machinesInFamily(catalog.machines, family.slug);
+const origin = siteOrigin(Astro.url);
 ---
-<Base title={family.name} description={family.intro}>
+<Base
+  title={`${family.name} for export`}
+  description={`${family.intro} ${family.job}`}
+  jsonLd={[
+    breadcrumbJsonLd(origin, [
+      { name: "Catalog", path: "/" },
+      { name: family.name, path: `/machines/${family.slug}` },
+    ]),
+    familyJsonLd(origin, family, models),
+  ]}
+>
   <section class="wrap section">
+    <Breadcrumbs items={[{ name: "Catalog", href: "/" }, { name: family.name }]} />
     <p class="kicker">Machine family</p>
     <h1>{family.name}</h1>
     <p class="lede">{family.intro}</p>

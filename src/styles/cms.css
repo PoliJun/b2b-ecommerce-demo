@@ -1,0 +1,95 @@
+:root {
+  --bg: #f3efe6;
+  --paper: #fbf8f2;
+  --ink: #1c1914;
+  --muted: #3f3a32;
+  --line: #c9c1b2;
+  --steel: #2f3b33;
+  --accent: #9a4b12;
+}
+
+* { box-sizing: border-box; }
+
+body.cms-body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Liberation Sans", "Nimbus Sans", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.cms-wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+
+.cms-header {
+  background: var(--steel);
+  color: #f4efe6;
+  padding: 14px 0;
+}
+
+.cms-header a { color: #f4efe6; text-decoration: none; }
+
+.cms-header-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.cms-nav { display: flex; flex-wrap: wrap; gap: 12px; font-size: 15px; }
+
+.cms-main { padding: 24px 0 40px; }
+
+.cms-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+  margin: 0 0 16px;
+}
+
+label { display: block; font-weight: 700; margin: 12px 0 4px; }
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #8d8476;
+  background: #fff;
+}
+
+textarea { min-height: 120px; }
+
+.cms-btn {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--accent);
+  color: #fffaf3;
+  border: 0;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cms-btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.cms-table { width: 100%; border-collapse: collapse; background: var(--paper); }
+.cms-table th, .cms-table td { border: 1px solid var(--line); padding: 8px; text-align: left; }
+
+.cms-note { color: var(--muted); }
+.cms-ok { background: #e7efe4; border: 1px solid var(--line); padding: 10px; }
+.cms-error { color: #8a1c1c; }
+
+.cms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .cms-header-row, .cms-grid { grid-template-columns: 1fr; display: grid; }
+}

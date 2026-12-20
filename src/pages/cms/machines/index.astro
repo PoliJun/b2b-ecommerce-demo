@@ -1,0 +1,31 @@
+---
+export const prerender = false;
+import Cms from "../../../layouts/Cms.astro";
+import { getCatalog } from "../../../lib/content";
+
+const catalog = await getCatalog();
+---
+<Cms title="Machines">
+  <h1>Machines</h1>
+  <p><a class="cms-btn" href="/cms/machines/new">Add a machine</a></p>
+  <table class="cms-table">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Family</th>
+        <th>Weight class</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {catalog.machines.map((machine) => (
+        <tr>
+          <td>{machine.model}</td>
+          <td>{machine.family}</td>
+          <td>{machine.weightClass}</td>
+          <td><a href={`/cms/machines/${machine.slug}`}>Edit</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Cms>

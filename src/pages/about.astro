@@ -1,11 +1,17 @@
 ---
+export const prerender = false;
 import Base from "../layouts/Base.astro";
-import { company } from "../data/company";
+import PageBody from "../components/PageBody.astro";
+import { getSite } from "../lib/content";
+
+const site = await getSite();
+const { company } = site;
+const page = site.pages.about;
 ---
-<Base title="About">
+<Base title={page.title} description={page.lede}>
   <section class="wrap section">
-    <h1>About the firm</h1>
-    <p class="lede">{company.legalName} is a {company.role.toLowerCase()} in Linyi, Shandong.</p>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.lede}</p>
     <div class="table-wrap">
       <table>
         <tbody>
@@ -19,6 +25,6 @@ import { company } from "../data/company";
         </tbody>
       </table>
     </div>
-    <p>This website is a catalog and a quote desk. It does not take payment and it does not publish a negotiated price.</p>
+    <PageBody body={page.body} />
   </section>
 </Base>

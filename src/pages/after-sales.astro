@@ -1,20 +1,15 @@
 ---
+export const prerender = false;
 import Base from "../layouts/Base.astro";
-import { company } from "../data/company";
+import PageBody from "../components/PageBody.astro";
+import { getSite } from "../lib/content";
+
+const page = (await getSite()).pages.afterSales;
 ---
-<Base title="After-sales">
+<Base title={page.title} description={page.lede}>
   <section class="wrap section">
-    <h1>After-sales</h1>
-    <p class="lede">{company.contactName} remains the named contact after shipment. Parts questions go to the same desk.</p>
-    <h2>Who answers</h2>
-    <p>{company.contactName}, {company.contactTitle}, {company.email}, {company.phone}. Reply window for a parts question is {company.replyWindow}.</p>
-    <h2>What is stocked</h2>
-    <p>Filters, common seals, bucket teeth, and wear parts for the models on this catalog are held in Linyi. A part with a stable number can be quoted from that number. Send the model and the serial plate photograph.</p>
-    <h2>What is not promised</h2>
-    <ul>
-      <li>A local dealer in every destination country</li>
-      <li>Same-week delivery of a part that is not in stock</li>
-      <li>Warranty cover for a machine that was modified after shipment without a written agreement</li>
-    </ul>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.lede}</p>
+    <PageBody body={page.body} />
   </section>
 </Base>

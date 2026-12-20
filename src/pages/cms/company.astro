@@ -1,0 +1,42 @@
+---
+export const prerender = false;
+import Cms from "../../layouts/Cms.astro";
+import { getSite } from "../../lib/content";
+
+const { company } = await getSite();
+const saved = Astro.url.searchParams.get("saved");
+---
+<Cms title="Company">
+  <h1>Company</h1>
+  {saved ? <p class="cms-ok">Company saved.</p> : null}
+  <form class="cms-card" method="post" action="/api/cms/save">
+    <input type="hidden" name="action" value="company" />
+    <label for="legalName">Legal name</label>
+    <input id="legalName" name="legalName" value={company.legalName} required />
+    <label for="shortName">Short name</label>
+    <input id="shortName" name="shortName" value={company.shortName} required />
+    <label for="role">Role</label>
+    <input id="role" name="role" value={company.role} required />
+    <label for="address">Address</label>
+    <input id="address" name="address" value={company.address} required />
+    <label for="port">Port</label>
+    <input id="port" name="port" value={company.port} required />
+    <label for="email">Email</label>
+    <input id="email" name="email" value={company.email} required />
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" value={company.phone} required />
+    <label for="contactName">Contact name</label>
+    <input id="contactName" name="contactName" value={company.contactName} required />
+    <label for="contactTitle">Contact title</label>
+    <input id="contactTitle" name="contactTitle" value={company.contactTitle} required />
+    <label for="replyWindow">Reply window</label>
+    <input id="replyWindow" name="replyWindow" value={company.replyWindow} required />
+    <label for="markets">Markets, one per line</label>
+    <textarea id="markets" name="markets">{company.markets.join("\n")}</textarea>
+    <label for="incoterms">Incoterms, one per line</label>
+    <textarea id="incoterms" name="incoterms">{company.incoterms.join("\n")}</textarea>
+    <label for="certificates">Certificates, one per line</label>
+    <textarea id="certificates" name="certificates">{company.certificates.join("\n")}</textarea>
+    <button class="cms-btn" type="submit">Save company</button>
+  </form>
+</Cms>

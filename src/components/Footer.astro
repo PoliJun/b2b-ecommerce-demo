@@ -1,5 +1,7 @@
 ---
-import { company } from "../data/company";
+import { getSite } from "../lib/content";
+
+const { company } = await getSite();
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">

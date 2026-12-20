@@ -1,0 +1,57 @@
+{
+  "company": {
+    "legalName": "Shandong Northyard Machinery Co., Ltd.",
+    "shortName": "Northyard",
+    "role": "Factory and export desk",
+    "address": "No. 18 Beihuan Industrial Road, Linyi, Shandong 276000, China",
+    "port": "Qingdao",
+    "email": "quotes@northyard-machinery.example",
+    "phone": "+86 539 555 0186",
+    "contactName": "Lin Wei",
+    "contactTitle": "Export Manager",
+    "replyWindow": "one working day",
+    "markets": [
+      "Southeast Asia",
+      "Middle East",
+      "Africa",
+      "Latin America",
+      "Central Asia"
+    ],
+    "incoterms": [
+      "FOB Qingdao",
+      "CFR",
+      "CIF"
+    ],
+    "certificates": [
+      "ISO 9001",
+      "CE declaration of conformity on request"
+    ]
+  },
+  "home": {
+    "kicker": "Export catalog · Qingdao",
+    "headline": "Wheel loaders, backhoe loaders, mini excavators, and skid steers",
+    "lede": "Shandong Northyard Machinery Co., Ltd. builds and ships configured machines to Southeast Asia, Middle East, Africa, Latin America, Central Asia. Read the specification, name the options, then request a quote. There is no cart and no public price."
+  },
+  "pages": {
+    "about": {
+      "title": "About the firm",
+      "lede": "Shandong Northyard Machinery Co., Ltd. is a factory and export desk in Linyi, Shandong.",
+      "body": "This website is a catalog and a quote desk. It does not take payment and it does not publish a negotiated price."
+    },
+    "shipping": {
+      "title": "Shipping and documents",
+      "lede": "Machines leave from Qingdao. The Incoterm is written on the quote, not assumed.",
+      "body": "## Inspection\nYou may appoint a third-party inspector before shipment. Say so on the quote request. We do not treat a yard photograph as an inspection report.\n\n## Papers a buyer should expect\n- Commercial invoice\n- Packing list\n- Bill of lading\n- Certificate of origin\n- Specification sheet for the shipped configuration\n- CE declaration of conformity when the destination requires it\n\nDestination rules differ. Name the country on the quote so the document list can be confirmed."
+    },
+    "afterSales": {
+      "title": "After-sales",
+      "lede": "Lin Wei remains the named contact after shipment. Parts questions go to the same desk.",
+      "body": "## Who answers\nLin Wei, Export Manager, quotes@northyard-machinery.example, +86 539 555 0186. Reply window for a parts question is one working day.\n\n## What is stocked\nFilters, common seals, bucket teeth, and wear parts for the models on this catalog are held in Linyi. A part with a stable number can be quoted from that number. Send the model and the serial plate photograph.\n\n## What is not promised\n- A local dealer in every destination country\n- Same-week delivery of a part that is not in stock\n- Warranty cover for a machine that was modified after shipment without a written agreement"
+    },
+    "howQuoteWorks": {
+      "title": "How a quote works",
+      "lede": "A quote is a written offer for a named machine, a named configuration, and a named Incoterm. It is not a list price.",
+      "body": "## What to send\n- Company and country\n- Machine family or model, if known\n- Quantity\n- Destination port or city\n- Work the machine must do\n- A contact a person actually reads\n\nUseful extras: preferred Incoterm, delivery window, attachments, cab or engine options, photos of the job site, and whether you need inspection before shipment.\n\n## What comes back\nLin Wei, Export Manager, replies within one working day. The reply names the configuration, the Incoterm, the documents, and the price for that offer. If a specification on this site does not match the work, the reply says so.\n\n## What this site will not do\nThe catalog does not show a sticker price, a crossed-out price, or a countdown. The assistant on this site will not quote a price either."
+    }
+  }
+}

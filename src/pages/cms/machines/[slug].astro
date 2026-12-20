@@ -1,0 +1,89 @@
+---
+export const prerender = false;
+import Cms from "../../../layouts/Cms.astro";
+import { getCatalog } from "../../../lib/content";
+
+const catalog = await getCatalog();
+const slug = Astro.params.slug ?? "";
+const isNew = slug === "new";
+const machine = isNew
+  ? {
+      slug: "",
+      model: "",
+      family: catalog.families[0]?.name ?? "",
+      familySlug: catalog.families[0]?.slug ?? "",
+      name: "",
+      summary: "",
+      jobs: [],
+      photo: "",
+      photoAlt: "",
+      weightClass: "",
+      specs: [{ label: "", value: "" }],
+      standardFit: [],
+      options: [],
+      documents: [],
+    }
+  : catalog.machines.find((item) => item.slug === slug);
+
+if (!machine) {
+  return Astro.redirect("/cms/machines");
+}
+
+const saved = Astro.url.searchParams.get("saved");
+const uploaded = Astro.url.searchParams.get("photo");
+---
+<Cms title={isNew ? "Add machine" : machine.model}>
+  <h1>{isNew ? "Add a machine" : `Edit ${machine.model}`}</h1>
+  {saved ? <p class="cms-ok">Machine saved. The public page and the assistant now use this record.</p> : null}
+  <form class="cms-card" method="post" action="/api/cms/save">
+    <input type="hidden" name="action" value="machine" />
+    <input type="hidden" name="originalSlug" value={isNew ? "" : machine.slug} />
+    <label for="model">Model</label>
+    <input id="model" name="model" value={machine.model} required />
+    <label for="slug">Slug</label>
+    <input id="slug" name="slug" value={machine.slug} placeholder="ny-e35" />
+    <label for="familySlug">Family</label>
+    <select id="familySlug" name="familySlug" required>
+      {catalog.families.map((family) => (
+        <option value={family.slug} selected={family.slug === machine.familySlug}>{family.name}</option>
+      ))}
+    </select>
+    <label for="name">Name</label>
+    <input id="name" name="name" value={machine.name} required />
+    <label for="weightClass">Weight class</label>
+    <input id="weightClass" name="weightClass" value={machine.weightClass} required />
+    <label for="summary">Summary</label>
+    <textarea id="summary" name="summary" required>{machine.summary}</textarea>
+    <label for="jobs">Jobs, one per line</label>
+    <textarea id="jobs" name="jobs">{machine.jobs.join("\n")}</textarea>
+    <label for="photo">Photo path</label>
+    <input id="photo" name="photo" value={uploaded || machine.photo} placeholder="/images/ny-e35.jpg" required />
+    <label for="photoAlt">Photo description</label>
+    <input id="photoAlt" name="photoAlt" value={machine.photoAlt} required />
+    <label for="specs">Specifications, one per line as Label | Value</label>
+    <textarea id="specs" name="specs">{machine.specs.map((spec) => `${spec.label} | ${spec.value}`).join("\n")}</textarea>
+    <label for="standardFit">Standard fit, one per line</label>
+    <textarea id="standardFit" name="standardFit">{machine.standardFit.join("\n")}</textarea>
+    <label for="options">Options, one per line</label>
+    <textarea id="options" name="options">{machine.options.join("\n")}</textarea>
+    <label for="documents">Documents, one per line as Label | /docs/file.html</label>
+    <textarea id="documents" name="documents">{machine.documents.map((doc) => `${doc.label} | ${doc.href}`).join("\n")}</textarea>
+    <button class="cms-btn" type="submit">Save machine</button>
+  </form>
+
+  <form class="cms-card" method="post" action="/api/cms/upload" enctype="multipart/form-data">
+    <h2>Upload a photo</h2>
+    <p class="cms-note">The file lands in /images. Copy the returned path into the photo field.</p>
+    <input type="hidden" name="returnTo" value={`/cms/machines/${isNew ? "new" : machine.slug}`} />
+    <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required />
+    <button class="cms-btn secondary" type="submit">Upload photo</button>
+  </form>
+
+  {!isNew ? (
+    <form class="cms-card" method="post" action="/api/cms/save" onsubmit="return confirm('Remove this machine from the catalog?')">
+      <input type="hidden" name="action" value="delete-machine" />
+      <input type="hidden" name="slug" value={machine.slug} />
+      <button class="cms-btn secondary" type="submit">Delete machine</button>
+    </form>
+  ) : null}
+</Cms>

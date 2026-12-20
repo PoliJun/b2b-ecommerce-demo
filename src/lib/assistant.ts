@@ -1,11 +1,11 @@
 import OpenAI from "openai";
-import { machinePublicRecord, machines } from "../data/catalog";
+import { machinePublicRecord, type Machine } from "../data/catalog";
+import { getCatalog, getSite, type Company } from "./content";
 import { quoteRequirements } from "./quotes";
-import { company } from "../data/company";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
-function catalogBrief() {
+function catalogBrief(machines: Machine[]) {
   return machines.map((machine) => ({
     model: machine.model,
     family: machine.family,
@@ -18,7 +18,7 @@ function catalogBrief() {
   }));
 }
 
-function localReply(question: string) {
+function localReply(question: string, machines: Machine[], company: Company) {
   const q = question.toLowerCase();
   if (/(price|cost|how much|quote me|usd|dollar)/i.test(question)) {
     return `This catalog does not publish a price. Configuration, Incoterm, and destination change the offer. Send the quote form at /quote, or write to ${company.contactName} at ${company.email}. ${company.contactName} replies within ${company.replyWindow}.`;
@@ -67,7 +67,7 @@ function localReply(question: string) {
       .join("\n\n");
   }
 
-  return `I can match a job to wheel loaders, backhoe loaders, mini excavators, or skid steers, and I can read a model specification. I cannot quote a price. Name the work, the destination, and a model if you have one. ${company.contactName} handles the written offer.`;
+  return `I can match a job to a catalog family and read a model specification. I cannot quote a price. Name the work, the destination, and a model if you have one. ${company.contactName} handles the written offer.`;
 }
 
 function responseText(response: {
@@ -88,10 +88,14 @@ function responseText(response: {
 export async function answerAssistant(messages: ChatMessage[]) {
   const last = messages.filter((message) => message.role === "user").at(-1)?.content ?? "";
   const apiKey = process.env.XAI_API_KEY;
+  const site = await getSite();
+  const catalog = await getCatalog();
+  const company = site.company;
+  const machines = catalog.machines;
 
   if (!apiKey) {
     return {
-      reply: localReply(last),
+      reply: localReply(last, machines, company),
       source: "catalog",
     };
   }
@@ -110,13 +114,13 @@ export async function answerAssistant(messages: ChatMessage[]) {
       {
         role: "system",
         content: [
-          "You are the yard desk assistant for Shandong Northyard Machinery Co., Ltd.",
+          `You are the yard desk assistant for ${company.legalName}.`,
           "Help buyers match a machine to a job, read specifications, and prepare a quote request.",
           "Never quote, estimate, or invent a price. Say price on request.",
           "Never claim a configuration is fitted unless it is listed as standard fit.",
-          "Point buyers to the model page and the quote form. The named person is Lin Wei, Export Manager.",
+          `Point buyers to the model page and the quote form. The named person is ${company.contactName}, ${company.contactTitle}.`,
           "Keep answers short and specific. Use the catalog JSON only.",
-          JSON.stringify({ company, catalog: catalogBrief(), quoteRequirements }),
+          JSON.stringify({ company, catalog: catalogBrief(machines), quoteRequirements }),
         ].join("\n"),
       },
       ...messages.map((message) => ({
@@ -127,13 +131,14 @@ export async function answerAssistant(messages: ChatMessage[]) {
   });
 
   return {
-    reply: responseText(response) || localReply(last),
+    reply: responseText(response) || localReply(last, machines, company),
     source: "spacexsi",
   };
 }
 
-export function specForModel(modelOrSlug: string) {
+export async function specForModel(modelOrSlug: string) {
   const needle = modelOrSlug.trim().toLowerCase();
+  const { machines } = await getCatalog();
   const machine = machines.find(
     (item) => item.model.toLowerCase() === needle || item.slug === needle,
   );

@@ -1,0 +1,37 @@
+---
+import "../styles/cms.css";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} · Yard Desk CMS</title>
+  </head>
+  <body class="cms-body">
+    <header class="cms-header">
+      <div class="cms-wrap cms-header-row">
+        <a href="/cms"><strong>Yard Desk CMS</strong></a>
+        <nav class="cms-nav" aria-label="CMS">
+          <a href="/cms/company">Company</a>
+          <a href="/cms/home">Home</a>
+          <a href="/cms/pages">Pages</a>
+          <a href="/cms/families">Families</a>
+          <a href="/cms/machines">Machines</a>
+          <a href="/">View site</a>
+          <a href="/api/cms/logout">Sign out</a>
+        </nav>
+      </div>
+    </header>
+    <main class="cms-wrap cms-main">
+      <slot />
+    </main>
+  </body>
+</html>

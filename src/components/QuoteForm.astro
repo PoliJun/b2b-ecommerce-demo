@@ -1,11 +1,13 @@
 ---
-import { machines } from "../data/catalog";
+import { getCatalog, getSite } from "../lib/content";
 
 interface Props {
   selectedModel?: string;
 }
 
 const { selectedModel = "" } = Astro.props;
+const catalog = await getCatalog();
+const { company } = await getSite();
 ---
 <form class="panel" id="quote-form" method="post" action="/api/quote">
   <h2>Request a quote</h2>
@@ -20,7 +22,7 @@ const { selectedModel = "" } = Astro.props;
   <label for="machine">Machine family or model</label>
   <select id="machine" name="machine" required>
     <option value="">Select a model</option>
-    {machines.map((machine) => (
+    {catalog.machines.map((machine) => (
       <option value={machine.model} selected={machine.model === selectedModel}>
         {machine.model} · {machine.family}
       </option>
@@ -44,9 +46,7 @@ const { selectedModel = "" } = Astro.props;
     <label for="incoterm">Preferred Incoterm</label>
     <select id="incoterm" name="incoterm">
       <option value="">Not sure yet</option>
-      <option>FOB Qingdao</option>
-      <option>CFR</option>
-      <option>CIF</option>
+      {company.incoterms.map((term) => <option>{term}</option>)}
     </select>
 
     <label for="deliveryWindow">Target delivery window</label>

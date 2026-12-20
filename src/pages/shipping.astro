@@ -1,26 +1,20 @@
 ---
+export const prerender = false;
 import Base from "../layouts/Base.astro";
-import { company } from "../data/company";
+import PageBody from "../components/PageBody.astro";
+import { getSite } from "../lib/content";
+
+const site = await getSite();
+const page = site.pages.shipping;
 ---
-<Base title="Shipping and documents">
+<Base title={page.title} description={page.lede}>
   <section class="wrap section">
-    <h1>Shipping and documents</h1>
-    <p class="lede">Machines leave from {company.port}. The Incoterm is written on the quote, not assumed.</p>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.lede}</p>
     <h2>Incoterms we use</h2>
     <ul>
-      {company.incoterms.map((term) => <li>{term}</li>)}
+      {site.company.incoterms.map((term) => <li>{term}</li>)}
     </ul>
-    <h2>Inspection</h2>
-    <p>You may appoint a third-party inspector before shipment. Say so on the quote request. We do not treat a yard photograph as an inspection report.</p>
-    <h2>Papers a buyer should expect</h2>
-    <ul>
-      <li>Commercial invoice</li>
-      <li>Packing list</li>
-      <li>Bill of lading</li>
-      <li>Certificate of origin</li>
-      <li>Specification sheet for the shipped configuration</li>
-      <li>CE declaration of conformity when the destination requires it</li>
-    </ul>
-    <p>Destination rules differ. Name the country on the quote so the document list can be confirmed.</p>
+    <PageBody body={page.body} />
   </section>
 </Base>

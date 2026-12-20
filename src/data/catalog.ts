@@ -25,7 +25,7 @@ export type Family = {
   intro: string;
 };
 
-export const families: Family[] = [
+export const seedFamilies: Family[] = [
   {
     slug: "wheel-loaders",
     name: "Wheel Loaders",
@@ -60,7 +60,7 @@ export const families: Family[] = [
   },
 ];
 
-export const machines: Machine[] = [
+export const seedMachines: Machine[] = [
   {
     slug: "ny-l30",
     model: "NY-L30",
@@ -543,26 +543,29 @@ export const machines: Machine[] = [
   },
 ];
 
-export function getFamily(slug: string) {
+export function getFamily(families: Family[], slug: string) {
   return families.find((family) => family.slug === slug);
 }
 
-export function getMachine(familySlug: string, slug: string) {
+export function getMachine(machines: Machine[], familySlug: string, slug: string) {
   return machines.find(
     (machine) => machine.familySlug === familySlug && machine.slug === slug,
   );
 }
 
-export function machinesInFamily(familySlug: string) {
+export function machinesInFamily(machines: Machine[], familySlug: string) {
   return machines.filter((machine) => machine.familySlug === familySlug);
 }
 
-export function searchMachines(query: {
-  family?: string;
-  weightClass?: string;
-  job?: string;
-  q?: string;
-}) {
+export function searchMachines(
+  machines: Machine[],
+  query: {
+    family?: string;
+    weightClass?: string;
+    job?: string;
+    q?: string;
+  },
+) {
   const family = query.family?.trim().toLowerCase();
   const weightClass = query.weightClass?.trim().toLowerCase();
   const job = query.job?.trim().toLowerCase();

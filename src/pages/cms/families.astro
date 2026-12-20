@@ -1,0 +1,45 @@
+---
+export const prerender = false;
+import Cms from "../../layouts/Cms.astro";
+import { getCatalog } from "../../lib/content";
+
+const catalog = await getCatalog();
+const saved = Astro.url.searchParams.get("saved");
+---
+<Cms title="Families">
+  <h1>Families</h1>
+  {saved ? <p class="cms-ok">Family saved.</p> : null}
+  {catalog.families.map((family) => (
+    <form class="cms-card" method="post" action="/api/cms/save">
+      <input type="hidden" name="action" value="family" />
+      <input type="hidden" name="originalSlug" value={family.slug} />
+      <h2>{family.name}</h2>
+      <label>Slug</label>
+      <input name="slug" value={family.slug} required />
+      <label>Name</label>
+      <input name="name" value={family.name} required />
+      <label>Short line</label>
+      <input name="short" value={family.short} required />
+      <label>Job</label>
+      <textarea name="job" required>{family.job}</textarea>
+      <label>Introduction</label>
+      <textarea name="intro" required>{family.intro}</textarea>
+      <button class="cms-btn" type="submit">Save family</button>
+    </form>
+  ))}
+  <form class="cms-card" method="post" action="/api/cms/save">
+    <input type="hidden" name="action" value="family" />
+    <h2>Add a family</h2>
+    <label>Slug</label>
+    <input name="slug" placeholder="compact-tractors" />
+    <label>Name</label>
+    <input name="name" required />
+    <label>Short line</label>
+    <input name="short" required />
+    <label>Job</label>
+    <textarea name="job" required></textarea>
+    <label>Introduction</label>
+    <textarea name="intro" required></textarea>
+    <button class="cms-btn" type="submit">Add family</button>
+  </form>
+</Cms>

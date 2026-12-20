@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { getSite } from "../../lib/content";
 import { saveQuote, validateQuote } from "../../lib/quotes";
 
 async function readBody(request: Request) {
@@ -14,7 +15,7 @@ async function readBody(request: Request) {
 
 export const POST: APIRoute = async ({ request }) => {
   const body = await readBody(request);
-  const result = validateQuote(body);
+  const result = await validateQuote(body);
   if (!result.ok) {
     return new Response(
       JSON.stringify({ error: "Check the required fields.", errors: result.errors }),
@@ -23,10 +24,11 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const stored = await saveQuote(result.value);
+  const { company } = await getSite();
   return new Response(
     JSON.stringify({
       id: stored.id,
-      reply: "Lin Wei, Export Manager, will reply within one working day.",
+      reply: `${company.contactName}, ${company.contactTitle}, will reply within ${company.replyWindow}.`,
     }),
     { status: 200, headers: { "Content-Type": "application/json" } },
   );

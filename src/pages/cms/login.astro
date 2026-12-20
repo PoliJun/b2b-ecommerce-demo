@@ -1,0 +1,35 @@
+---
+export const prerender = false;
+import "../../styles/cms.css";
+import { cmsConfigured } from "../../lib/cms-auth";
+
+const error = Astro.url.searchParams.get("error");
+const ready = cmsConfigured();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sign in · Yard Desk CMS</title>
+  </head>
+  <body class="cms-body">
+    <main class="cms-wrap cms-main">
+      <section class="cms-card">
+        <h1>Yard Desk CMS</h1>
+        <p class="cms-note">Edit the company, pages, families, and machines. A salesperson should not need a developer for a specification change.</p>
+        {ready ? (
+          <form method="post" action="/api/cms/login">
+            <label for="password">CMS password</label>
+            <input id="password" name="password" type="password" required />
+            {error ? <p class="cms-error">That password did not match.</p> : null}
+            <button class="cms-btn" type="submit">Sign in</button>
+          </form>
+        ) : (
+          <p class="cms-error">Set CMS_PASSWORD in .env to at least 8 characters, then restart the server.</p>
+        )}
+      </section>
+    </main>
+  </body>
+</html>

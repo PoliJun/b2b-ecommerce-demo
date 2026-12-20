@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { machines } from "../data/catalog";
+import { getCatalog, getSite } from "./content";
 
 export type QuoteRequest = {
   company: string;
@@ -59,7 +59,9 @@ function quotesPath() {
   return path.join(process.cwd(), "data", "quotes.json");
 }
 
-export function validateQuote(input: Partial<QuoteRequest>) {
+export async function validateQuote(input: Partial<QuoteRequest>) {
+  const catalog = await getCatalog();
+  const machines = catalog.machines;
   const errors: Record<string, string> = {};
   const value: QuoteRequest = {
     company: String(input.company ?? "").trim(),
@@ -116,6 +118,7 @@ export async function readQuotes(): Promise<StoredQuote[]> {
 export async function saveQuote(input: QuoteRequest): Promise<StoredQuote> {
   await mkdir(path.dirname(quotesPath()), { recursive: true });
   const quotes = await readQuotes();
+  const { company } = await getSite();
   const stamp = new Date();
   const id = `NY-Q-${stamp.toISOString().slice(0, 10).replaceAll("-", "")}-${String(quotes.length + 1).padStart(4, "0")}`;
   const stored: StoredQuote = {
@@ -123,7 +126,7 @@ export async function saveQuote(input: QuoteRequest): Promise<StoredQuote> {
     id,
     receivedAt: stamp.toISOString(),
     status: "new",
-    owner: "Lin Wei",
+    owner: company.contactName,
   };
   quotes.push(stored);
   await writeFile(quotesPath(), JSON.stringify(quotes, null, 2));

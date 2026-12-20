@@ -1,22 +1,42 @@
 ---
+export const prerender = false;
 import Base from "../../../layouts/Base.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import QuoteForm from "../../../components/QuoteForm.astro";
-import { getMachine, machines } from "../../../data/catalog";
-import { company } from "../../../data/company";
+import { getMachine } from "../../../data/catalog";
+import { getCatalog, getSite } from "../../../lib/content";
+import { breadcrumbJsonLd, modelDescription, productJsonLd, siteOrigin } from "../../../lib/seo";
 
-export function getStaticPaths() {
-  return machines.map((machine) => ({
-    params: { family: machine.familySlug, model: machine.slug },
-  }));
-}
-
-const machine = getMachine(Astro.params.family ?? "", Astro.params.model ?? "");
+const catalog = await getCatalog();
+const site = await getSite();
+const machine = getMachine(catalog.machines, Astro.params.family ?? "", Astro.params.model ?? "");
 if (!machine) {
-  throw new Error("Unknown model");
+  return Astro.redirect("/");
 }
+const { company } = site;
+const origin = siteOrigin(Astro.url);
 ---
-<Base title={machine.model} description={machine.summary}>
+<Base
+  title={`${machine.model} specifications`}
+  description={modelDescription(machine)}
+  image={machine.photo}
+  jsonLd={[
+    breadcrumbJsonLd(origin, [
+      { name: "Catalog", path: "/" },
+      { name: machine.family, path: `/machines/${machine.familySlug}` },
+      { name: machine.model, path: `/machines/${machine.familySlug}/${machine.slug}` },
+    ]),
+    productJsonLd(origin, company, machine),
+  ]}
+>
   <section class="wrap section">
+    <Breadcrumbs
+      items={[
+        { name: "Catalog", href: "/" },
+        { name: machine.family, href: `/machines/${machine.familySlug}` },
+        { name: machine.model },
+      ]}
+    />
     <p class="kicker"><a href={`/machines/${machine.familySlug}`}>{machine.family}</a> · {machine.weightClass}</p>
     <h1>{machine.name}</h1>
     <p class="lede">{machine.summary}</p>

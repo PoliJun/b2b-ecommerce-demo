@@ -1,11 +1,13 @@
 ---
+export const prerender = false;
 import Base from "../layouts/Base.astro";
 import QuoteForm from "../components/QuoteForm.astro";
-import { company } from "../data/company";
+import { getSite } from "../lib/content";
 
+const { company } = await getSite();
 const selectedModel = Astro.url.searchParams.get("model") ?? "";
 ---
-<Base title="Request a quote">
+<Base title="Request a quote" description={`Send the job, the destination, and the model if you know it. ${company.contactName} replies within ${company.replyWindow} with a written offer. Price on request.`}>
   <section class="wrap section">
     <h1>Request a quote</h1>
     <p class="lede">
