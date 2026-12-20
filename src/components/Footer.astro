@@ -1,0 +1,24 @@
+---
+import { company } from "../data/company";
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>{company.legalName}</strong>
+      <p>{company.role}. {company.address}</p>
+      <p>{company.certificates.join(" · ")}</p>
+    </div>
+    <div>
+      <p><a href="/about">About</a></p>
+      <p><a href="/shipping">Shipping and documents</a></p>
+      <p><a href="/after-sales">After-sales</a></p>
+      <p><a href="/how-a-quote-works">How a quote works</a></p>
+    </div>
+    <div>
+      <p>{company.contactName}, {company.contactTitle}</p>
+      <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
+      <p>{company.phone}</p>
+      <p>Ships from {company.port}. Price on request.</p>
+    </div>
+  </div>
+</footer>

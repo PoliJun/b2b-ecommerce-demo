@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { company } from "../data/company";
+---
+<Base title="About">
+  <section class="wrap section">
+    <h1>About the firm</h1>
+    <p class="lede">{company.legalName} is a {company.role.toLowerCase()} in Linyi, Shandong.</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>Legal name</th><td>{company.legalName}</td></tr>
+          <tr><th>Address</th><td>{company.address}</td></tr>
+          <tr><th>Role</th><td>{company.role}. Machines are assembled and configured in Linyi, then shipped from {company.port}.</td></tr>
+          <tr><th>Named contact</th><td>{company.contactName}, {company.contactTitle}</td></tr>
+          <tr><th>Email</th><td>{company.email}</td></tr>
+          <tr><th>Phone</th><td>{company.phone}</td></tr>
+          <tr><th>Markets</th><td>{company.markets.join(", ")}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This website is a catalog and a quote desk. It does not take payment and it does not publish a negotiated price.</p>
+  </section>
+</Base>

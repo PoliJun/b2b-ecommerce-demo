@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import MachineCard from "../components/MachineCard.astro";
+import { families, machines } from "../data/catalog";
+import { company } from "../data/company";
+---
+<Base title="Catalog and quote desk">
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Export catalog · {company.port}</p>
+      <h1>Wheel loaders, backhoe loaders, mini excavators, and skid steers</h1>
+      <p class="lede">
+        {company.legalName} builds and ships configured machines to {company.markets.join(", ")}.
+        Read the specification, name the options, then request a quote. There is no cart and no public price.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/quote">Request a quote</a>
+        <a class="btn secondary" href="/how-a-quote-works">How a quote works</a>
+      </div>
+    </div>
+    <img src="/images/yard-hero.jpg" alt="Wheel loaders and excavators parked in the Northyard machinery yard" />
+  </section>
+
+  <section class="wrap section">
+    <h2>Machine families</h2>
+    <div class="grid">
+      {families.map((family) => (
+        <article class="card">
+          <div class="card-body">
+            <p class="kicker">{family.short}</p>
+            <h3><a href={`/machines/${family.slug}`}>{family.name}</a></h3>
+            <p>{family.job}</p>
+            <a href={`/machines/${family.slug}`}>See models</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Current models</h2>
+    <div class="grid">
+      {machines.map((machine) => <MachineCard machine={machine} />)}
+    </div>
+  </section>
+</Base>

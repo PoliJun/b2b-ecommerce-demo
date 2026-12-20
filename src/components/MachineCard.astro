@@ -1,0 +1,21 @@
+---
+import type { Machine } from "../data/catalog";
+
+interface Props {
+  machine: Machine;
+}
+
+const { machine } = Astro.props;
+---
+<article class="card">
+  <a href={`/machines/${machine.familySlug}/${machine.slug}`}>
+    <img src={machine.photo} alt={machine.photoAlt} />
+  </a>
+  <div class="card-body">
+    <p class="kicker">{machine.family} · {machine.weightClass}</p>
+    <h3><a href={`/machines/${machine.familySlug}/${machine.slug}`}>{machine.model}</a></h3>
+    <p>{machine.summary}</p>
+    <p class="price-note">Price on request</p>
+    <a class="btn" href={`/quote?model=${machine.model}`}>Request a quote</a>
+  </div>
+</article>

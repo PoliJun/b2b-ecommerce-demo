@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import { company } from "../data/company";
+---
+<Base title="How a quote works">
+  <section class="wrap section">
+    <h1>How a quote works</h1>
+    <p class="lede">A quote is a written offer for a named machine, a named configuration, and a named Incoterm. It is not a list price.</p>
+    <h2>What to send</h2>
+    <ul>
+      <li>Company and country</li>
+      <li>Machine family or model, if known</li>
+      <li>Quantity</li>
+      <li>Destination port or city</li>
+      <li>Work the machine must do</li>
+      <li>A contact a person actually reads</li>
+    </ul>
+    <p>Useful extras: preferred Incoterm, delivery window, attachments, cab or engine options, photos of the job site, and whether you need inspection before shipment.</p>
+    <h2>What comes back</h2>
+    <p>{company.contactName}, {company.contactTitle}, replies within {company.replyWindow}. The reply names the configuration, the Incoterm, the documents, and the price for that offer. If a specification on this site does not match the work, the reply says so.</p>
+    <h2>What this site will not do</h2>
+    <p>The catalog does not show a sticker price, a crossed-out price, or a countdown. The assistant on this site will not quote a price either.</p>
+    <p><a class="btn" href="/quote">Open the quote form</a></p>
+  </section>
+</Base>

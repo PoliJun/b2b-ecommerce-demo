@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import { company } from "../data/company";
+
+const selectedModel = Astro.url.searchParams.get("model") ?? "";
+---
+<Base title="Request a quote">
+  <section class="wrap section">
+    <h1>Request a quote</h1>
+    <p class="lede">
+      Send the job, the destination, and the model if you know it. {company.contactName} replies within {company.replyWindow} with a written offer for a named configuration.
+    </p>
+    <QuoteForm selectedModel={selectedModel} />
+  </section>
+</Base>

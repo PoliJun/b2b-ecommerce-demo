@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import MachineCard from "../../components/MachineCard.astro";
+import { families, getFamily, machinesInFamily } from "../../data/catalog";
+
+export function getStaticPaths() {
+  return families.map((family) => ({ params: { family: family.slug } }));
+}
+
+const family = getFamily(Astro.params.family ?? "");
+if (!family) {
+  throw new Error("Unknown family");
+}
+const models = machinesInFamily(family.slug);
+---
+<Base title={family.name} description={family.intro}>
+  <section class="wrap section">
+    <p class="kicker">Machine family</p>
+    <h1>{family.name}</h1>
+    <p class="lede">{family.intro}</p>
+    <p>{family.job}</p>
+    <div class="grid">
+      {models.map((machine) => <MachineCard machine={machine} />)}
+    </div>
+  </section>
+</Base>

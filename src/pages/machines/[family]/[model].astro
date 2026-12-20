@@ -1,0 +1,69 @@
+---
+import Base from "../../../layouts/Base.astro";
+import QuoteForm from "../../../components/QuoteForm.astro";
+import { getMachine, machines } from "../../../data/catalog";
+import { company } from "../../../data/company";
+
+export function getStaticPaths() {
+  return machines.map((machine) => ({
+    params: { family: machine.familySlug, model: machine.slug },
+  }));
+}
+
+const machine = getMachine(Astro.params.family ?? "", Astro.params.model ?? "");
+if (!machine) {
+  throw new Error("Unknown model");
+}
+---
+<Base title={machine.model} description={machine.summary}>
+  <section class="wrap section">
+    <p class="kicker"><a href={`/machines/${machine.familySlug}`}>{machine.family}</a> · {machine.weightClass}</p>
+    <h1>{machine.name}</h1>
+    <p class="lede">{machine.summary}</p>
+    <div class="model-layout">
+      <div>
+        <img class="model-photo" src={machine.photo} alt={machine.photoAlt} />
+        <h2>Specification</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              {machine.specs.map((spec) => (
+                <tr>
+                  <th>{spec.label}</th>
+                  <td>{spec.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h2>Standard fit</h2>
+        <ul>
+          {machine.standardFit.map((item) => <li>{item}</li>)}
+        </ul>
+        <h2>Options that change the quote</h2>
+        <ul>
+          {machine.options.map((item) => <li>{item}</li>)}
+        </ul>
+        <h2>Documents</h2>
+        <ul>
+          {machine.documents.map((doc) => (
+            <li><a href={doc.href}>{doc.label}</a></li>
+          ))}
+        </ul>
+        <p>Jobs this model is listed for: {machine.jobs.join(", ")}.</p>
+      </div>
+      <aside>
+        <div class="panel">
+          <p class="price-note">Price on request</p>
+          <p>The figure depends on the configuration, the Incoterm, and the destination. {company.contactName} replies within {company.replyWindow}.</p>
+          <div class="actions">
+            <a class="btn" href={`/quote?model=${machine.model}`}>Request a quote</a>
+            <a class="btn secondary" href={`mailto:${company.email}`}>{company.email}</a>
+          </div>
+        </div>
+        <div style="height:16px"></div>
+        <QuoteForm selectedModel={machine.model} />
+      </aside>
+    </div>
+  </section>
+</Base>

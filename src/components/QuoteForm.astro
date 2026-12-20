@@ -1,0 +1,104 @@
+---
+import { machines } from "../data/catalog";
+
+interface Props {
+  selectedModel?: string;
+}
+
+const { selectedModel = "" } = Astro.props;
+---
+<form class="panel" id="quote-form" method="post" action="/api/quote">
+  <h2>Request a quote</h2>
+  <p class="hint">Price depends on configuration, Incoterm, and destination. This form does not calculate a price.</p>
+
+  <label for="company">Company</label>
+  <input id="company" name="company" required />
+
+  <label for="country">Country</label>
+  <input id="country" name="country" required />
+
+  <label for="machine">Machine family or model</label>
+  <select id="machine" name="machine" required>
+    <option value="">Select a model</option>
+    {machines.map((machine) => (
+      <option value={machine.model} selected={machine.model === selectedModel}>
+        {machine.model} · {machine.family}
+      </option>
+    ))}
+  </select>
+
+  <label for="quantity">Quantity</label>
+  <input id="quantity" name="quantity" type="number" min="1" value="1" required />
+
+  <label for="destination">Destination port or city</label>
+  <input id="destination" name="destination" required />
+
+  <label for="work">Work the machine must do</label>
+  <textarea id="work" name="work" rows="3" required></textarea>
+
+  <label for="contact">Email or phone a person reads</label>
+  <input id="contact" name="contact" required />
+
+  <details>
+    <summary>Optional details</summary>
+    <label for="incoterm">Preferred Incoterm</label>
+    <select id="incoterm" name="incoterm">
+      <option value="">Not sure yet</option>
+      <option>FOB Qingdao</option>
+      <option>CFR</option>
+      <option>CIF</option>
+    </select>
+
+    <label for="deliveryWindow">Target delivery window</label>
+    <input id="deliveryWindow" name="deliveryWindow" />
+
+    <label for="options">Attachments, cab, engine, or other options</label>
+    <textarea id="options" name="options" rows="2"></textarea>
+
+    <label for="inspection">Inspection before shipment</label>
+    <select id="inspection" name="inspection">
+      <option value="">No preference yet</option>
+      <option>Yes, third-party inspection</option>
+      <option>No</option>
+    </select>
+
+    <label for="notes">Other notes</label>
+    <textarea id="notes" name="notes" rows="2"></textarea>
+  </details>
+
+  <p class="error" id="quote-error" hidden></p>
+  <p class="notice" id="quote-success" hidden></p>
+  <p><button class="btn" type="submit">Send quote request</button></p>
+</form>
+
+<script>
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  const errorEl = document.getElementById("quote-error");
+  const successEl = document.getElementById("quote-success");
+  const params = new URLSearchParams(window.location.search);
+  const model = params.get("model");
+  const select = document.getElementById("machine") as HTMLSelectElement | null;
+  if (model && select) select.value = model;
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!errorEl || !successEl) return;
+    errorEl.hidden = true;
+    successEl.hidden = true;
+    const data = Object.fromEntries(new FormData(form).entries());
+    const response = await fetch("/api/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const payload = await response.json();
+    if (!response.ok) {
+      errorEl.hidden = false;
+      errorEl.textContent = payload.error || "The request could not be saved.";
+      return;
+    }
+    successEl.hidden = false;
+    successEl.textContent = `Reference ${payload.id}. ${payload.reply}`;
+    form.reset();
+  });
+</script>
