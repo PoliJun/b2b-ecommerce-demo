@@ -1,0 +1,88 @@
+---
+import Offer from "../../layouts/Offer.astro";
+---
+<Offer title="AI auto-reply sample" current="ai-reply">
+  <section class="offer-wrap offer-section">
+    <p class="sample-note">UI sample · live assistant</p>
+    <h1>AI auto-reply</h1>
+    <p class="offer-lede">
+      A buyer asks after the office has closed. Yard Desk answers from the catalog, keeps price on request, and leaves the same thread on the seller desk.
+    </p>
+    <p>
+      Try: “Which mini excavator fits a 3 m trench?” Then try: “What is the price of NY-L80?”
+    </p>
+  </section>
+
+  <section class="offer-wrap desk-sample">
+    <article class="phone">
+      <header>
+        Buyer site
+        <small>Northyard catalog · Ask</small>
+      </header>
+      <div class="chat-log" id="buyer-log">
+        <div class="chat-bubble">Ask which machine fits the job, what is fitted, or what the quote form needs. I will not quote a price.</div>
+      </div>
+      <form class="chat-form" id="buyer-form">
+        <input id="buyer-input" name="message" autocomplete="off" placeholder="Ask about a machine or a job" />
+        <button class="offer-btn" type="submit">Send</button>
+      </form>
+    </article>
+
+    <article class="phone">
+      <header>
+        Seller inbox
+        <small>Same thread · AI already replied</small>
+      </header>
+      <div class="chat-log" id="seller-log">
+        <div class="chat-bubble seller">No overnight inquiry yet. When a buyer writes, the AI reply appears here for the salesperson.</div>
+      </div>
+    </article>
+  </section>
+</Offer>
+
+<script>
+  const form = document.getElementById("buyer-form") as HTMLFormElement | null;
+  const input = document.getElementById("buyer-input") as HTMLInputElement | null;
+  const buyerLog = document.getElementById("buyer-log");
+  const sellerLog = document.getElementById("seller-log");
+  const history: { role: "user" | "assistant"; content: string }[] = [];
+
+  function addBubble(log: HTMLElement | null, text: string, kind: "user" | "assistant" | "seller") {
+    if (!log) return;
+    const bubble = document.createElement("div");
+    bubble.className = `chat-bubble ${kind === "user" ? "user" : kind === "seller" ? "seller" : ""}`;
+    bubble.textContent = text;
+    log.appendChild(bubble);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input?.value.trim() ?? "";
+    if (!message) return;
+    if (input) input.value = "";
+    addBubble(buyerLog, message, "user");
+    history.push({ role: "user", content: message });
+    addBubble(buyerLog, "Reading the catalog…", "assistant");
+    const pending = buyerLog?.lastElementChild;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      const data = await response.json();
+      const reply = data.reply || data.error || "The desk could not reply.";
+      if (pending) pending.textContent = reply;
+      history.push({ role: "assistant", content: reply });
+      if (sellerLog && sellerLog.childElementCount === 1 && sellerLog.textContent?.includes("No overnight inquiry")) {
+        sellerLog.innerHTML = "";
+      }
+      addBubble(sellerLog, `Buyer: ${message}`, "user");
+      addBubble(sellerLog, `AI reply: ${reply}`, "seller");
+    } catch {
+      if (pending) pending.textContent = "The desk could not reply. A person still answers the quote form.";
+    }
+  });
+</script>

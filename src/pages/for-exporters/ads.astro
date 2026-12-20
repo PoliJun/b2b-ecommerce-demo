@@ -1,0 +1,95 @@
+---
+import Offer from "../../layouts/Offer.astro";
+---
+<Offer title="Meta and Google ads loop sample" current="ads">
+  <section class="offer-wrap offer-section">
+    <p class="sample-note">UI sample · next build, not connected</p>
+    <h1>Send qualified quotes back to the ads</h1>
+    <p class="offer-lede">
+      Meta and Google currently see a click or a form. A trading company needs them to see which inquiries became a real quote.
+      Yard Desk keeps that result on the quote record, then sends it back.
+    </p>
+  </section>
+
+  <section class="offer-wrap offer-section">
+    <div class="loop">
+      <article>
+        <strong>1. Ad click</strong>
+        <p>A buyer arrives from Meta or Google. The site stores fbclid or gclid on the visit.</p>
+      </article>
+      <article>
+        <strong>2. AI reply</strong>
+        <p>The assistant answers the specification question and asks for the missing quote facts.</p>
+      </article>
+      <article>
+        <strong>3. Qualified quote</strong>
+        <p>A person marks the request as a real company, a real job, and a real destination.</p>
+      </article>
+      <article>
+        <strong>4. Result back</strong>
+        <p>Meta Conversions API and Google enhanced conversions for leads receive that later event.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="offer-wrap offer-section">
+    <h2>Sample desk events</h2>
+    <p class="offer-lede">Illustration only. These rows are not live ad results.</p>
+    <div class="offer-table-wrap">
+      <table class="offer-table">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Buyer action</th>
+            <th>Desk result</th>
+            <th>Sent back</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Meta · NY-E35 reel</td>
+            <td>Asked about a 3 m trench, then sent a quote from Kenya</td>
+            <td>Qualified · Harbor Civil</td>
+            <td>Lead, then QualifiedLead</td>
+          </tr>
+          <tr>
+            <td>Google · “3.5 t mini excavator”</td>
+            <td>Read NY-E35, asked the assistant, submitted destination Mombasa</td>
+            <td>Qualified · same quote</td>
+            <td>Enhanced conversion for leads</td>
+          </tr>
+          <tr>
+            <td>Meta · catalog ad</td>
+            <td>Wrote “best price?” and left no company</td>
+            <td>Not qualified</td>
+            <td>Lead only. No quality event.</td>
+          </tr>
+          <tr>
+            <td>Google · brand search</td>
+            <td>Opened shipping page, no quote</td>
+            <td>No inquiry</td>
+            <td>Nothing to send</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="offer-wrap offer-section">
+    <h2>What each platform learns</h2>
+    <div class="offer-grid">
+      <article class="offer-card">
+        <h3>Meta Ads</h3>
+        <p>The Conversions API sends website and later CRM events from the server. Conversion Leads optimization needs Instant Form volume that many small traders will not have at first. Start by sending Lead and Qualified events.</p>
+      </article>
+      <article class="offer-card">
+        <h3>Google Ads</h3>
+        <p>Search ads land on a specification page. Enhanced conversions for leads match a later qualified quote back to the click, using hashed email or phone and the GCLID when it is present.</p>
+      </article>
+      <article class="offer-card">
+        <h3>Google Search</h3>
+        <p>Model pages stay HTML tables, so a buyer or Google can read dig depth, operating weight, and rated load. Search Console comes with the client domain.</p>
+      </article>
+    </div>
+  </section>
+</Offer>

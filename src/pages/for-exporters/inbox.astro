@@ -1,0 +1,114 @@
+---
+import Offer from "../../layouts/Offer.astro";
+
+const threads = [
+  {
+    id: "t1",
+    company: "Harbor Civil, Kenya",
+    preview: "Need a 3 m trench machine",
+    status: "AI replied",
+    buyer: "Which mini excavator fits a 3 m trench? We are in Mombasa.",
+    reply: "NY-E35 is the usual match: max dig depth 3,100 mm. NY-E18 is shallower. NY-E60 is the heavier machine. Price on request. Send destination, quantity, and the work the machine must do.",
+    facts: [
+      ["Company", "Harbor Civil"],
+      ["Country", "Kenya"],
+      ["Job", "3 m trench"],
+      ["Model", "NY-E35 suggested"],
+      ["Missing", "Quantity, destination port, contact"],
+    ],
+  },
+  {
+    id: "t2",
+    company: "Andes Plant Hire, Chile",
+    preview: "Best price for NY-L80",
+    status: "Needs a person",
+    buyer: "Best price CIF San Antonio for two NY-L80?",
+    reply: "This catalog does not publish a price. Configuration, Incoterm, and destination change the offer. Lin Wei replies within one working day.",
+    facts: [
+      ["Company", "Andes Plant Hire"],
+      ["Country", "Chile"],
+      ["Model", "NY-L80 × 2"],
+      ["Incoterm", "CIF San Antonio"],
+      ["Next", "Lin Wei writes the offer"],
+    ],
+  },
+  {
+    id: "t3",
+    company: "Gulf Yard, UAE",
+    preview: "Cab and bucket options",
+    status: "Human takeover",
+    buyer: "Can NY-S75 take a pallet fork and a cab with A/C?",
+    reply: "Pallet forks and an enclosed cab are listed options on NY-S75. A salesperson should confirm the cab climate pack before the written offer.",
+    facts: [
+      ["Company", "Gulf Yard"],
+      ["Country", "United Arab Emirates"],
+      ["Model", "NY-S75"],
+      ["Options", "Pallet forks, enclosed cab"],
+      ["Owner", "Lin Wei"],
+    ],
+  },
+];
+---
+<Offer title="Seller inbox sample" current="inbox">
+  <section class="offer-wrap offer-section">
+    <p class="sample-note">UI sample · illustration</p>
+    <h1>Seller inbox</h1>
+    <p class="offer-lede">
+      The salesperson opens one desk. Each thread shows what the buyer asked, what the AI already answered, and which quote facts are still missing.
+    </p>
+  </section>
+
+  <section class="offer-wrap">
+    <div class="inbox-layout">
+      <div class="inbox-list" id="inbox-list">
+        {threads.map((thread, index) => (
+          <button class={`inbox-item ${index === 0 ? "active" : ""}`} type="button" data-thread={thread.id}>
+            <strong>{thread.company}</strong>
+            <span>{thread.preview}</span>
+          </button>
+        ))}
+      </div>
+      <div class="inbox-detail" id="inbox-detail">
+        <p class="pill" id="thread-status">{threads[0].status}</p>
+        <h2 id="thread-company">{threads[0].company}</h2>
+        <p><strong>Buyer</strong></p>
+        <p id="thread-buyer">{threads[0].buyer}</p>
+        <p><strong>AI reply</strong></p>
+        <p id="thread-reply">{threads[0].reply}</p>
+        <div id="thread-facts">
+          {threads[0].facts.map(([label, value]) => (
+            <div class="fact-row"><span>{label}</span><span>{value}</span></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Offer>
+
+<script define:vars={{ threads }}>
+  const buttons = document.querySelectorAll("[data-thread]");
+  const status = document.getElementById("thread-status");
+  const company = document.getElementById("thread-company");
+  const buyer = document.getElementById("thread-buyer");
+  const reply = document.getElementById("thread-reply");
+  const facts = document.getElementById("thread-facts");
+
+  function show(id) {
+    const thread = threads.find((item) => item.id === id);
+    if (!thread) return;
+    buttons.forEach((button) => button.classList.toggle("active", button.getAttribute("data-thread") === id));
+    if (status) status.textContent = thread.status;
+    if (company) company.textContent = thread.company;
+    if (buyer) buyer.textContent = thread.buyer;
+    if (reply) reply.textContent = thread.reply;
+    if (facts) {
+      facts.innerHTML = thread.facts
+        .map(([label, value]) => `<div class="fact-row"><span>${label}</span><span>${value}</span></div>`)
+        .join("");
+    }
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => show(button.getAttribute("data-thread")));
+  });
+</script>

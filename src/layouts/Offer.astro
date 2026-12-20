@@ -1,0 +1,56 @@
+---
+import "../styles/offer.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+}
+
+const {
+  title,
+  description = "Yard Desk is the export catalog that answers overnight and never invents a price.",
+  current = "",
+} = Astro.props;
+
+const links = [
+  { href: "/for-exporters", id: "offer", label: "Offer" },
+  { href: "/for-exporters/ai-reply", id: "ai-reply", label: "AI reply" },
+  { href: "/for-exporters/inbox", id: "inbox", label: "Inbox" },
+  { href: "/for-exporters/ads", id: "ads", label: "Ads loop" },
+  { href: "/", id: "demo", label: "Buyer demo" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Yard Desk</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="offer-body">
+    <header class="offer-header">
+      <div class="offer-wrap offer-header-row">
+        <a class="offer-brand" href="/for-exporters">
+          Yard Desk
+          <small>Catalog, AI reply, and quote desk for trading companies</small>
+        </a>
+        <nav class="offer-nav" aria-label="Yard Desk">
+          {links.map((link) => (
+            <a href={link.href} aria-current={current === link.id ? "page" : undefined}>{link.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="offer-footer">
+      <div class="offer-wrap">
+        <p>Yard Desk is sold to international trading companies. Northyard Machinery is the live buyer demo, not a real exporter.</p>
+        <p>AI auto-reply is the current key feature. Meta Ads feedback and Google Ads feedback are the next build. Sample inbox and ads numbers are illustrations.</p>
+      </div>
+    </footer>
+  </body>
+</html>
