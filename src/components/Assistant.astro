@@ -13,6 +13,9 @@
   </form>
 </section>
 <script>
+  import { marked } from "marked";
+  import DOMPurify from "dompurify";
+
   const toggle = document.getElementById("assistant-toggle");
   const panel = document.getElementById("assistant-panel");
   const form = document.getElementById("assistant-form") as HTMLFormElement | null;
@@ -20,19 +23,45 @@
   const log = document.getElementById("assistant-log");
   const history: { role: "user" | "assistant"; content: string }[] = [];
 
+  marked.setOptions({ gfm: true, breaks: true });
+
   toggle?.addEventListener("click", () => {
     const open = panel?.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) input?.focus();
   });
 
+  function renderMarkdown(text: string) {
+    const raw = marked.parse(text, { async: false }) as string;
+    return DOMPurify.sanitize(raw, {
+      USE_PROFILES: { html: true },
+      ADD_ATTR: ["target", "rel"],
+    });
+  }
+
+  function fillBubble(bubble: HTMLElement, text: string, who: "user" | "assistant") {
+    if (who === "assistant") {
+      bubble.innerHTML = renderMarkdown(text);
+      bubble.querySelectorAll("a").forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        if (/^https?:\/\//i.test(href)) {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+      return;
+    }
+    bubble.textContent = text;
+  }
+
   function addBubble(text: string, who: "user" | "assistant") {
-    if (!log) return;
+    if (!log) return null;
     const bubble = document.createElement("div");
     bubble.className = `bubble ${who === "user" ? "user" : ""}`;
-    bubble.textContent = text;
+    fillBubble(bubble, text, who);
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
+    return bubble;
   }
 
   form?.addEventListener("submit", async (event) => {
@@ -42,8 +71,7 @@
     addBubble(message, "user");
     history.push({ role: "user", content: message });
     if (input) input.value = "";
-    addBubble("Checking the catalog…", "assistant");
-    const pending = log?.lastElementChild;
+    const pending = addBubble("Checking the catalog…", "assistant");
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -52,10 +80,17 @@
       });
       const payload = await response.json();
       const reply = payload.reply || payload.error || "The desk could not answer just now.";
-      if (pending) pending.textContent = reply;
+      if (pending) fillBubble(pending, reply, "assistant");
       history.push({ role: "assistant", content: reply });
     } catch {
-      if (pending) pending.textContent = "The desk could not answer just now. Use the quote form or write to Lin Wei.";
+      if (pending) {
+        fillBubble(
+          pending,
+          "The desk could not answer just now. Use the quote form or write to Lin Wei.",
+          "assistant",
+        );
+      }
     }
+    if (log) log.scrollTop = log.scrollHeight;
   });
 </script>
