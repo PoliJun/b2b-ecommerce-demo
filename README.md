@@ -1,0 +1,29 @@
+# Northyard Machinery catalog
+
+B2B catalog and quote desk for Shandong Northyard Machinery Co., Ltd. This is not a cart. Machines are configured for the buyer, and the price is negotiated.
+
+## Run
+
+```bash
+npm install
+# paste the key into .env as XAI_API_KEY=...
+npm run dev
+# production: npm run build && npm start
+```
+
+Open http://localhost:4321
+
+Without `XAI_API_KEY`, the assistant still answers from the catalog and refuses to quote a price.
+
+## What is on the site
+
+- Home, four machine families, twelve model pages
+- Specification tables, options, and printable spec sheets
+- Structured quote form that stores requests in `data/quotes.json`
+- Internal desk at `/desk`
+- AI assistant bubble
+- WebMCP tools when the browser exposes them
+
+## Quote record
+
+Each submission stores date, company, model, destination, status, and owner.
