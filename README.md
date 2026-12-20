@@ -23,6 +23,9 @@ Without `XAI_API_KEY`, the assistant still answers from the catalog and refuses 
 - Internal desk at `/desk`
 - AI assistant bubble
 - WebMCP tools when the browser exposes them
+- Seller offer and UI samples at `/for-exporters`, `/for-exporters/ai-reply`, `/for-exporters/inbox`, and `/for-exporters/ads`
+
+The marketing strategy for selling this site to trading companies is in `MARKETING.md`.
 
 ## Quote record
 
