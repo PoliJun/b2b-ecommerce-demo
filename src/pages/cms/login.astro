@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import "../../styles/cms.css";
+import SeoHead from "../../components/SeoHead.astro";
 import { cmsConfigured } from "../../lib/cms-auth";
 
 const error = Astro.url.searchParams.get("error");
@@ -11,8 +12,13 @@ const ready = cmsConfigured();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Sign in · Yard Desk CMS</title>
+    <SeoHead
+      title="Sign in"
+      titleTemplate="%s · Yard Desk CMS"
+      description="Sign in to the Yard Desk content editor."
+      robots="noindex,nofollow"
+      canonical={null}
+    />
   </head>
   <body class="cms-body">
     <main class="cms-wrap cms-main">

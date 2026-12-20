@@ -20,6 +20,7 @@ const origin = siteOrigin(Astro.url);
   title={`${machine.model} specifications`}
   description={modelDescription(machine)}
   image={machine.photo}
+  imageAlt={machine.photoAlt}
   jsonLd={[
     breadcrumbJsonLd(origin, [
       { name: "Catalog", path: "/" },

@@ -1,5 +1,6 @@
 ---
 import "../styles/cms.css";
+import SeoHead from "../components/SeoHead.astro";
 
 interface Props {
   title: string;
@@ -12,8 +13,13 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>{title} · Yard Desk CMS</title>
+    <SeoHead
+      title={title}
+      titleTemplate="%s · Yard Desk CMS"
+      description="Yard Desk content editor."
+      robots="noindex,nofollow"
+      canonical={null}
+    />
   </head>
   <body class="cms-body">
     <header class="cms-header">

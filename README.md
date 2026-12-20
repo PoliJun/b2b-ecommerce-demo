@@ -26,7 +26,7 @@ Without `XAI_API_KEY`, the assistant still answers from the catalog and refuses 
 - WebMCP tools when the browser exposes them
 - Seller offer and UI samples at `/for-exporters`, `/for-exporters/ai-reply`, `/for-exporters/inbox`, and `/for-exporters/ads`
 - CMS at `/cms` for company, home, pages, families, and machines. Content lives in `data/cms/`.
-- SEO files at `/robots.txt` and `/sitemap.xml`. Set `SITE_URL` in `.env` to the public domain before launch.
+- SEO tags come from the `astro-seo` component in `src/components/SeoHead.astro`. `/robots.txt` and `/sitemap.xml` are generated on each request. Set `SITE_URL` in `.env` to the public domain before launch.
 
 The marketing strategy for selling this site to trading companies is in `MARKETING.md`.
 

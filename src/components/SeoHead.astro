@@ -1,0 +1,83 @@
+---
+import { SEO } from "astro-seo";
+import JsonLd from "./JsonLd.astro";
+import { absoluteUrl, canonicalPath, siteOrigin } from "../lib/seo";
+
+interface Props {
+  title: string;
+  titleTemplate: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  siteName?: string;
+  robots?: string;
+  canonical?: string | null;
+  jsonLd?: unknown | unknown[];
+}
+
+const {
+  title,
+  titleTemplate,
+  description,
+  image = "/images/yard-hero.jpg",
+  imageAlt = title,
+  siteName,
+  robots = "index,follow",
+  canonical,
+  jsonLd,
+} = Astro.props;
+
+const origin = siteOrigin(Astro.url);
+const noindex = robots.includes("noindex");
+const nofollow = robots.includes("nofollow");
+const canonicalUrl =
+  canonical === null || noindex ? null : (canonical ?? absoluteUrl(origin, canonicalPath(Astro.url)));
+const imageUrl = absoluteUrl(origin, image);
+const fullTitle = titleTemplate.replace(/%s/g, title);
+---
+<SEO
+  title={title}
+  titleTemplate={titleTemplate}
+  description={description}
+  canonical={canonicalUrl}
+  noindex={noindex}
+  nofollow={nofollow}
+  openGraph={
+    canonicalUrl && !noindex
+      ? {
+          basic: {
+            title: fullTitle,
+            type: "website",
+            image: imageUrl,
+            url: canonicalUrl,
+          },
+          optional: {
+            description,
+            siteName,
+          },
+          image: {
+            alt: imageAlt,
+          },
+        }
+      : undefined
+  }
+  twitter={
+    noindex
+      ? undefined
+      : {
+          card: "summary_large_image",
+          title: fullTitle,
+          description,
+          image: imageUrl,
+          imageAlt,
+        }
+  }
+  extend={
+    noindex
+      ? undefined
+      : {
+          link: [{ rel: "sitemap", href: "/sitemap.xml" }],
+        }
+  }
+/>
+{jsonLd ? <JsonLd data={jsonLd} /> : null}
