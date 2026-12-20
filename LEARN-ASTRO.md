@@ -565,3 +565,156 @@ Do these in order. Each one uses a file you have already read.
 | `public/` | Files served at the site root without compilation. |
 
 When a page is only content, write an `.astro` file and let Astro prerender it. When the response depends on the current request, set `prerender = false` and keep the secret or the file write on the server. When the page must react to a click, add a script and talk to an endpoint. That is the Astro shape of this catalog.
+
+Sections 1 through 16 follow the catalog as it was first built: specifications in TypeScript, family and model pages generated with `getStaticPaths`, and only four live routes. The files named in those sections are still in the repository. The live site now reads editable content on each request, and the public pages carry search tags. Sections 17 through 19 follow that later shape, and they match the files you can open now.
+
+## 17. A file-based CMS
+
+A salesperson needs to change a specification, a contact name, or a page paragraph without editing TypeScript and rebuilding the site. This project does that with a small CMS: JSON files on disk, on-demand pages that read those files, and a password-protected editor at `/cms`.
+
+### Where the content lives
+
+`src/data/catalog.ts` and `src/data/company.ts` are still the seed. The catalog arrays are exported as `seedFamilies` and `seedMachines`. The lookup helpers take those arrays as arguments:
+
+```ts
+export function getMachine(machines: Machine[], familySlug: string, slug: string) {
+  return machines.find(
+    (machine) => machine.familySlug === familySlug && machine.slug === slug,
+  );
+}
+```
+
+The records a visitor sees come from `src/lib/content.ts`. `getSite()` reads `data/cms/site.json`. `getCatalog()` reads `data/cms/catalog.json`. If a file is missing, unreadable, or fails a simple shape check, the reader writes the seed and returns it. An empty machine list is treated as invalid, so a broken catalog file is replaced by the twelve seed models.
+
+`site.json` holds the company, the home headline, and four page records: about, shipping, after-sales, and how a quote works. Each page record has a `title`, a `lede`, and a `body`. The body is plain text. `src/components/PageBody.astro` turns a blank line into a new block, a line that starts with `## ` into a heading, and lines that start with `- ` into a list.
+
+`catalog.json` holds the families and the machines. A specification is edited as one line, `Label | Value`. `specLines` in `content.ts` splits that text back into `{ label, value }` rows. Documents use the same shape, `Label | /docs/file.html`.
+
+Writes go through `saveSite` and `saveCatalog`. A promise chain in `content.ts` runs one write after another, so two saves do not interleave halfway through a file.
+
+### Pages read the files on each request
+
+A prerendered page would freeze the JSON from build time. The public catalog pages therefore opt out of prerendering, the same way `/desk` does:
+
+```astro
+---
+export const prerender = false;
+import { getCatalog, getSite } from "../lib/content";
+
+const site = await getSite();
+const catalog = await getCatalog();
+---
+```
+
+Open `src/pages/index.astro`, `src/pages/about.astro`, and `src/pages/machines/[family]/[model].astro`. Each one sets `prerender = false` and calls `getSite()` or `getCatalog()`. The family and model routes no longer export `getStaticPaths`. The URL still matches `[family]` and `[model]`. The page looks the slug up in the live catalog. An unknown family or model redirects to `/`.
+
+The header, the footer, the quote form, `/api/catalog`, `/api/quote`, and the assistant in `src/lib/assistant.ts` read the same two functions. Change the NY-E35 summary in the CMS, and the model page, the home card, the catalog API, and the assistant brief all see the new sentence.
+
+Because `/quote` now runs on the request, `src/pages/quote.astro` can read `Astro.url.searchParams.get("model")` on the server and pass `selectedModel` into the form. The browser script from section 11 still runs as well.
+
+The seller pages under `src/pages/for-exporters/` do not read the CMS. They stay prerendered. `astro.config.mjs` is unchanged: `output: "static"`, with on-demand routes opting out one file at a time.
+
+### The editor
+
+CMS screens live under `src/pages/cms/` and use `src/layouts/Cms.astro`. That layout is separate from `Base.astro`. It has its own navigation and sets `<meta name="robots" content="noindex">`.
+
+| URL | What it edits |
+|---|---|
+| `/cms` | Overview of company, catalog, home, and pages |
+| `/cms/company` | Legal name, contact, markets, Incoterms, certificates |
+| `/cms/home` | Kicker, headline, and lede |
+| `/cms/pages` | About, shipping, after-sales, and how a quote works |
+| `/cms/families` | Family name, job, and introduction |
+| `/cms/machines` | The machine list |
+| `/cms/machines/ny-e35` | One machine, including specs and photo path |
+| `/cms/machines/new` | A new machine |
+
+Each form posts to `src/pages/api/cms/save.ts`. The hidden `action` field chooses the write: `company`, `home`, `pages`, `family`, `machine`, or `delete-machine`. A successful save responds with `303` and sends the browser back to the editor with `?saved=1`.
+
+A machine save requires model, name, summary, and photo. If any of those is empty, the handler redirects back to the editor and leaves the stored record as it was. The slug is passed through `slugify`, so `NY-E35` becomes `ny-e35`.
+
+Photo upload is a second form, posting to `src/pages/api/cms/upload.ts`. The handler accepts JPEG, PNG, and WebP, writes the file under `public/images/`, and redirects with the new path in the query string. The editor puts that path in the photo field. The public site then serves it as `/images/...`.
+
+### Sign-in and middleware
+
+The password is `CMS_PASSWORD` in `.env`. It must be at least 8 characters. `src/lib/cms-auth.ts` reads `process.env.CMS_PASSWORD` and, in development, `import.meta.env.CMS_PASSWORD`. After you set or change the password, restart the server. The login page says so when the password is missing or too short. The password itself stays in `.env`, which git ignores.
+
+`src/pages/cms/login.astro` posts the password to `src/pages/api/cms/login.ts`. A match sets the cookie `yard_desk_cms`. The cookie value is an HMAC-SHA256 of the password, computed in `sessionCookie`. The cookie is `HttpOnly` and `SameSite=Lax`, and it lasts seven days. The browser script cannot read it. Sign-out is `GET /api/cms/logout`, which clears the cookie and returns to the login page.
+
+`src/middleware.ts` runs before CMS pages and CMS APIs. Astro loads that file automatically. Any `/cms` or `/api/cms` request other than the login page and the login API must present a matching cookie. A page request is redirected to `/cms/login`. An API request receives `401` and JSON. `passwordMatches` and `isCmsRequest` compare secrets with `timingSafeEqual`.
+
+The same middleware adds `X-Robots-Tag: noindex, nofollow` on `/desk`, `/cms`, `/api/`, and `/docs/`. Section 18 uses that header together with the HTML robots tags.
+
+### Try it
+
+With the dev server running, open `/cms`. You should be sent to `/cms/login`. Sign in with the password from `.env`. Open `/cms/machines/ny-e35`, change the summary, and save. Reload `/machines/mini-excavators/ny-e35` and confirm the public page shows the new sentence. Put the original sentence back and save again. Then open `/api/catalog?model=NY-E35` and confirm the JSON matches the restored summary.
+
+## 18. SEO in the page and in two endpoints
+
+Search engines and link previews read the HTML head, a sitemap, and a robots file. This project builds those from the same CMS content the pages use. The helpers are in `src/lib/seo.ts`. The head tags are written by the `astro-seo` component, through `src/components/SeoHead.astro`.
+
+### Origin, canonical URL, and the head
+
+A canonical URL must be absolute. `siteOrigin` uses `SITE_URL` from `.env` when that value is set, and otherwise uses the origin of the current request. Set `SITE_URL` to the public domain before launch, with no trailing slash. `absoluteUrl` joins that origin to a path. `canonicalPath` keeps the pathname and drops the query string, so `/quote?model=NY-E35` and `/quote` share the canonical `/quote`.
+
+`Base.astro`, `Offer.astro`, and the CMS layout all render `SeoHead`. That component passes one set of values into `SEO` from `astro-seo`:
+
+- `title` and `titleTemplate`, so the document title is the page title plus the site name
+- `description`
+- `canonical`, the absolute URL with the query string removed
+- `noindex` and `nofollow`, read from the page’s `robots` value
+- Open Graph title, type, image, url, description, and site name
+- Twitter card, title, description, and image
+- a sitemap link, through the component’s `extend` option
+
+The default share image is `/images/yard-hero.jpg`. A model page passes the machine photo and its alt text. The seller pages use the same component, so their canonical URL, Open Graph tags, and Twitter card match the catalog pages. `SITE_URL` applies to both.
+
+`astro-seo` writes the head tags. It does not write JSON-LD, and it does not build a sitemap. Those stay in this project.
+
+`/desk` passes `robots="noindex,nofollow"`. CMS pages pass the same value. On those pages `SeoHead` omits the canonical link, the share tags, and the sitemap link.
+
+### Structured data
+
+`src/components/JsonLd.astro` prints one `<script type="application/ld+json">` per object. A page passes `jsonLd` into `Base`.
+
+| Page | JSON-LD |
+|---|---|
+| Home | `Organization` and `WebSite` |
+| Family | `BreadcrumbList` and `ItemList` of the models in that family |
+| Model | `BreadcrumbList` and `Product` |
+
+`productJsonLd` sets `name`, `sku` to the model code, `description`, `image`, `url`, `category`, `brand`, `manufacturer`, and `additionalProperty` for each specification row. The NY-E35 product record includes the dig depth `3,100 mm`. It has no `offers` object and no price. The visible page and the meta description both say price on request. `modelDescription` builds that description from the summary, the first three specifications, and the words `Price on request`.
+
+Family and model pages also render `src/components/Breadcrumbs.astro`, so the trail is visible in the page as well as in the JSON-LD. Machine card photos use `loading="lazy"`.
+
+### Sitemap and robots
+
+The official `@astrojs/sitemap` integration writes a sitemap from pages that exist at build time. The catalog pages here render on each request, and a machine added in the CMS has no build-time URL. `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts` are on-demand endpoints instead. A file named `sitemap.xml.ts` is served at `/sitemap.xml`. Both set `prerender = false`, so a machine added in the CMS appears in the next sitemap response.
+
+The sitemap lists the home page, the four information pages, `/quote`, the four seller pages, each family, and each model. Model entries include the machine photo. It leaves out `/desk`, `/cms`, and the API routes.
+
+`/robots.txt` allows the public site and disallows `/cms`, `/desk`, `/api/`, and `/docs/`. It points at the sitemap URL for the current origin.
+
+Printable spec sheets in `public/docs/` are static HTML, so they do not pass through an Astro layout. Each sheet sets `noindex,follow` and a canonical link to its model page. Open `public/docs/ny-e35.html` and find the canonical `/machines/mini-excavators/ny-e35`.
+
+### Try it
+
+View the source of `/machines/mini-excavators/ny-e35`. Find the canonical link, the description that ends with `Price on request`, and the JSON-LD whose `sku` is `NY-E35`. Confirm the product object has no `offers` key. Then open `/quote?model=NY-E35` and confirm the canonical is `/quote` with the query removed.
+
+Open `/robots.txt` and `/sitemap.xml`. The sitemap should include the NY-E35 model URL and should omit `/desk` and `/cms`. Open `/desk` and confirm the robots meta tag is `noindex, nofollow`. Open `/docs/ny-e35.html` and confirm `noindex,follow` and the canonical link to the model page.
+
+After a CMS edit, reload `/sitemap.xml`. A newly added model slug should appear there without a rebuild, because the sitemap reads `getCatalog()` on each request.
+
+## 19. What the CMS and SEO add to the glossary
+
+| Term | Meaning in this project |
+|---|---|
+| Seed data | The TypeScript records in `src/data/catalog.ts` and `src/data/company.ts`, copied into JSON when the CMS files are missing. |
+| `getSite` / `getCatalog` | The readers in `src/lib/content.ts`. Public pages, the assistant, and the CMS all use them. |
+| Middleware | `src/middleware.ts`. It checks the CMS cookie and sets `X-Robots-Tag` on private paths. |
+| Canonical URL | The absolute address search engines should treat as the page. Query strings are left off. |
+| JSON-LD | Structured data in the HTML head. Model pages publish a `Product` without a price. |
+| Sitemap | `/sitemap.xml`, built on request from the live catalog. |
+| `SITE_URL` | Optional public origin for canonical links, Open Graph URLs, and the sitemap. |
+
+The CMS keeps the catalog editable after the site is running. On-demand rendering is what lets a saved JSON file show up on the next page view. The SEO tags, the sitemap, and the robots file describe those same public URLs, and they keep the desk, the CMS, and the API out of the index.
