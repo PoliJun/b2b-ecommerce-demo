@@ -105,7 +105,7 @@ Start where export managers already look for a site, then add paid search after 
 3. **Independent-site agencies.** Firms that already sell 外贸独立站 can resell Yard Desk as the reply and quote layer.
 4. **Trade shows and export groups.** Canton Fair and local export associations. Demo on a laptop. Leave the URL.
 5. **Search, after the offer page is live.** Queries such as export catalog website, B2B quote desk, and AI reply for export inquiries. Google Ads belongs here, on the Yard Desk offer, separate from a client's machinery ads.
-6. **Meta, later.** Use Meta to reach export managers only after there is a short demo clip of the 2 a.m. reply. Do not lead with ads before the demo converts.
+6. **Meta, later.** Use Meta to reach export managers with the 15-second 9:16 cut in `marketing/video/`. Stories plays a video under 16 seconds in full. The 30-second cut is for Reels. Do not lead with ads before the demo converts.
 
 WhatsApp and WeChat stay in the conversation. They are not the record. The site is.
 

@@ -8,3 +8,6 @@ data/quotes.json
 marketing/video/scene-*.mp4
 marketing/video/silent.mp4
 marketing/video/concat.txt
+marketing/video/ad/
+marketing/__pycache__/
+__pycache__/

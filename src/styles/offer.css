@@ -306,6 +306,28 @@ body.offer-body {
 
 .kit-video { margin: 12px 0 8px; }
 
+.kit-ads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  gap: 22px;
+  justify-content: center;
+}
+
+.kit-ads figure { margin: 0; }
+
+.kit-video.vertical {
+  width: 100%;
+  max-height: 720px;
+  object-fit: contain;
+  background: #0c100b;
+}
+
+.kit-ads figcaption {
+  margin-top: 8px;
+  color: var(--offer-muted);
+  font-size: 15px;
+}
+
 .kit-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -350,7 +372,8 @@ body.offer-body {
   .inbox-layout,
   .loop,
   .kit-grid,
-  .kit-grid.three {
+  .kit-grid.three,
+  .kit-ads {
     grid-template-columns: 1fr;
   }
 
