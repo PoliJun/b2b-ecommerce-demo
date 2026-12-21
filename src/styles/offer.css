@@ -294,6 +294,42 @@ body.offer-body {
 .loop strong { display: block; margin-bottom: 6px; }
 .loop p { margin: 0; color: var(--offer-muted); font-size: 15px; }
 
+.kit-video,
+.kit-still,
+.kit-card {
+  width: 100%;
+  display: block;
+  margin: 0;
+  background: #0c100b;
+  border: 1px solid var(--offer-line);
+}
+
+.kit-video { margin: 12px 0 8px; }
+
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.kit-grid.three { grid-template-columns: repeat(3, 1fr); }
+
+.kit-card img { width: 100%; height: auto; }
+
+.kit-card p {
+  margin: 0;
+  padding: 10px 12px 12px;
+  color: var(--offer-muted);
+  font-size: 15px;
+}
+
+.kit-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 .offer-footer {
   margin-top: 40px;
   border-top: 1px solid var(--offer-line);
@@ -312,7 +348,9 @@ body.offer-body {
   .offer-grid,
   .desk-sample,
   .inbox-layout,
-  .loop {
+  .loop,
+  .kit-grid,
+  .kit-grid.three {
     grid-template-columns: 1fr;
   }
 

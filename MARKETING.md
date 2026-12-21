@@ -8,6 +8,7 @@ This note is the sales plan. The pages a prospect can open are:
 - `/for-exporters/ai-reply` — AI auto-reply sample
 - `/for-exporters/inbox` — seller inbox sample
 - `/for-exporters/ads` — Meta and Google ads-loop sample
+- `/for-exporters/kit` — Chinese film, stills, and brochure for owners and export managers
 - `/` — Northyard buyer demo
 
 ## What is being sold
@@ -114,7 +115,7 @@ WhatsApp and WeChat stay in the conversation. They are not the record. The site 
 
 - Keep Northyard as the live buyer site.
 - Use the `/for-exporters` pages as the seller site.
-- Write a one-page leave-behind from this strategy.
+- Use the Chinese brochure and night-reply film in `marketing/` as the leave-behind.
 - Run 15 demo conversations with trading companies in the beachhead.
 - Record the three questions buyers actually ask, and the objections.
 

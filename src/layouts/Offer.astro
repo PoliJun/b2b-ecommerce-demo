@@ -6,12 +6,14 @@ interface Props {
   title: string;
   description?: string;
   current?: string;
+  lang?: string;
 }
 
 const {
   title,
   description = "Yard Desk is the export catalog that answers overnight and never invents a price.",
   current = "",
+  lang = "en",
 } = Astro.props;
 
 const links = [
@@ -19,11 +21,12 @@ const links = [
   { href: "/for-exporters/ai-reply", id: "ai-reply", label: "AI reply" },
   { href: "/for-exporters/inbox", id: "inbox", label: "Inbox" },
   { href: "/for-exporters/ads", id: "ads", label: "Ads loop" },
+  { href: "/for-exporters/kit", id: "kit", label: "营销材料" },
   { href: "/", id: "demo", label: "Buyer demo" },
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

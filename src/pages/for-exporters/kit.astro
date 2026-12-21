@@ -1,0 +1,87 @@
+---
+import Offer from "../../layouts/Offer.astro";
+
+const posters = [
+  { src: "/marketing/images/poster-night-inquiry.jpg", caption: "夜间询盘：买家凌晨两点来信，下一家已经回了。" },
+  { src: "/marketing/images/poster-vague-price.jpg", caption: "空询盘：来信只有 best price，早上还要重新问一遍。" },
+  { src: "/marketing/images/poster-no-ai-price.jpg", caption: "价格面议：AI 不报价，书面报价仍由具名的人发出。" },
+  { src: "/marketing/images/poster-chat-record.jpg", caption: "记录：WhatsApp 能谈话，它不是目录，也不是记录。" },
+  { src: "/marketing/images/poster-weak-site.jpg", caption: "独立站：宣传册留不住认真的买家。" },
+  { src: "/marketing/images/poster-buyer-yard.jpg", caption: "买家现场：页面要经得起白天在院子里比三家。" },
+];
+
+const cards = [
+  { src: "/marketing/images/card-night-inquiry.jpg", caption: "痛点 01" },
+  { src: "/marketing/images/card-vague-price.jpg", caption: "痛点 02" },
+  { src: "/marketing/images/card-no-ai-price.jpg", caption: "痛点 03" },
+  { src: "/marketing/images/card-chat-record.jpg", caption: "痛点 04" },
+  { src: "/marketing/images/card-weak-site.jpg", caption: "痛点 05" },
+];
+---
+<Offer
+  title="营销材料"
+  description="Yard Desk 中文营销材料：夜间回复短片、痛点图片和给老板、出口经理的画册。"
+  current="kit"
+  lang="zh-CN"
+>
+  <section class="offer-wrap offer-section">
+    <p class="offer-kicker">给外贸公司老板和出口经理</p>
+    <h1>买家凌晨两点来信。下一家已经回了。</h1>
+    <p class="offer-lede">
+      这套材料只说五件事：夜间询盘、空询盘、怕 AI 乱报价、聊天不是记录、独立站只是宣传册。
+      办公室关门以后，目录还在回答。价格留给具名的人。
+    </p>
+    <div class="kit-downloads">
+      <a class="offer-btn" href="/marketing/video/yard-desk-night-reply.mp4">下载短片</a>
+      <a class="offer-btn secondary" href="/marketing/brochure/yard-desk-brochure.pdf">下载画册 PDF</a>
+      <a class="offer-btn secondary" href="/marketing/brochure/index.html">打开画册网页</a>
+    </div>
+  </section>
+
+  <section class="offer-wrap offer-section">
+    <h2>短片</h2>
+    <p class="offer-lede">约 55 秒。旁白和画面文字都是中文。Northyard 是买家演示，不是真实出口商。</p>
+    <video class="kit-video" controls playsinline poster="/marketing/images/poster-night-inquiry.jpg">
+      <source src="/marketing/video/yard-desk-night-reply.mp4" type="video/mp4" />
+    </video>
+  </section>
+
+  <section class="offer-wrap offer-section">
+    <h2>横版图片</h2>
+    <div class="kit-grid">
+      {posters.map((item) => (
+        <figure class="kit-card">
+          <img src={item.src} alt={item.caption} />
+          <p>{item.caption}</p>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="offer-wrap offer-section">
+    <h2>痛点卡片</h2>
+    <div class="kit-grid three">
+      {cards.map((item) => (
+        <figure class="kit-card">
+          <img src={item.src} alt={item.caption} />
+          <p>{item.caption}</p>
+        </figure>
+      ))}
+    </div>
+    <h2>社交图和封面</h2>
+    <div class="kit-grid three">
+      <figure class="kit-card">
+        <img src="/marketing/images/square-night-inquiry.jpg" alt="方形图 · 夜间询盘" />
+        <p>方形图 · 夜间询盘</p>
+      </figure>
+      <figure class="kit-card">
+        <img src="/marketing/images/vertical-night-reply.jpg" alt="竖版：办公室关门以后，目录还在回答。" />
+        <p>竖版 · 办公室关门以后，目录还在回答。</p>
+      </figure>
+      <figure class="kit-card">
+        <img src="/marketing/images/brochure-cover.jpg" alt="画册封面" />
+        <p>画册封面</p>
+      </figure>
+    </div>
+  </section>
+</Offer>
