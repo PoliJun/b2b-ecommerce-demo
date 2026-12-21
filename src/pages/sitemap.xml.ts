@@ -25,6 +25,7 @@ export const GET: APIRoute = async ({ url }) => {
     urlEntry(absoluteUrl(origin, "/for-exporters/ai-reply")),
     urlEntry(absoluteUrl(origin, "/for-exporters/inbox")),
     urlEntry(absoluteUrl(origin, "/for-exporters/ads")),
+    urlEntry(absoluteUrl(origin, "/for-exporters/kit"), absoluteUrl(origin, "/marketing/images/poster-night-inquiry.jpg")),
     ...catalog.families.map((family) => urlEntry(absoluteUrl(origin, `/machines/${family.slug}`))),
     ...catalog.machines.map((machine) =>
       urlEntry(

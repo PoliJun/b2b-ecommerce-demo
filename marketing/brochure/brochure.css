@@ -1,0 +1,146 @@
+:root {
+  --bg: #10140f;
+  --ink: #f4efe4;
+  --muted: #c9c0ae;
+  --paper: #f7f1e6;
+  --paper-ink: #1c1914;
+  --accent: #d4782a;
+  --steel: #2f3b33;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #2a2a2a;
+  color: var(--paper-ink);
+  font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  margin: 12px auto;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+}
+
+.page.dark {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.pad {
+  padding: 14mm 16mm 8mm;
+  flex: 1;
+}
+
+.kicker {
+  margin: 0 0 3mm;
+  color: var(--accent);
+  font-size: 11pt;
+  letter-spacing: 0.08em;
+}
+
+h1, h2, h3 { margin: 0 0 3.5mm; line-height: 1.25; font-weight: 700; }
+h1 { font-size: 24pt; }
+h2 { font-size: 18pt; }
+h3 { font-size: 12.5pt; }
+
+p, li { font-size: 11pt; line-height: 1.5; margin: 0 0 3mm; }
+.muted { color: #5c564c; }
+.dark .muted { color: var(--muted); }
+
+.cover-photo {
+  width: 100%;
+  height: 297mm;
+  object-fit: cover;
+  display: block;
+}
+
+.footer {
+  padding: 0 16mm 9mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5pt;
+  color: #6b6458;
+}
+
+.dark .footer { color: var(--muted); }
+
+.page.cover .footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #c9c0ae;
+}
+
+.pain {
+  display: grid;
+  grid-template-columns: 38mm 1fr;
+  gap: 5mm;
+  margin: 0 0 5mm;
+  padding-bottom: 4.5mm;
+  border-bottom: 0.3mm solid #d8d0c2;
+}
+
+.pain img {
+  width: 38mm;
+  height: 28mm;
+  object-fit: cover;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7mm;
+}
+
+.photo {
+  width: 100%;
+  height: 62mm;
+  object-fit: cover;
+  display: block;
+  margin: 0 0 4mm;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 5mm;
+  font-size: 10.5pt;
+}
+
+th, td {
+  border-bottom: 0.3mm solid #d8d0c2;
+  text-align: left;
+  vertical-align: top;
+  padding: 2.4mm 2mm;
+}
+
+th { color: var(--steel); }
+
+.note {
+  background: #efe6d6;
+  padding: 4mm 5mm;
+  font-size: 10.5pt;
+}
+
+ol.steps { padding-left: 5mm; margin: 0 0 4mm; }
+ol.steps li { margin-bottom: 2.2mm; }
+
+@media print {
+  html, body { background: white; }
+  .page { margin: 0; }
+}
